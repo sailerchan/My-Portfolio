@@ -3,6 +3,7 @@
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ContactMessageController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PortfolioController::class, 'index'])->name('home');
@@ -20,8 +21,8 @@ Route::middleware(['auth', 'verified', 'portfolio-owner'])
         Route::patch('/messages/{message}/read', [ContactMessageController::class, 'markRead'])->name('messages.read');
     });
 
-Route::middleware(['auth', 'verified'])->group(function (): void {
-    Route::inertia('dashboard', 'Dashboard')->name('dashboard');
-});
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth', 'verified', 'portfolio-owner'])
+    ->name('dashboard');
 
 require __DIR__.'/settings.php';
