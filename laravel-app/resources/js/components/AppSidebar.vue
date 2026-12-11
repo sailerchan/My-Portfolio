@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
-import { BookOpen, FolderKanban, FolderGit2, LayoutGrid } from '@lucide/vue';
+import { BookOpen, FolderKanban, FolderGit2, LayoutGrid, Mail } from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
 import NavFooter from '@/components/NavFooter.vue';
 import NavMain from '@/components/NavMain.vue';
@@ -32,6 +32,11 @@ if (page.props.auth.user?.is_portfolio_owner) {
         title: 'Manage Projects',
         href: '/manage/projects',
         icon: FolderKanban,
+    });
+    mainNavItems.push({
+        title: 'Contact Inbox',
+        href: '/manage/messages',
+        icon: Mail,
     });
 }
 

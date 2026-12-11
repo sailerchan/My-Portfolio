@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
+import { FormKit } from '@formkit/vue';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 
 type Project = {
     id: number;
@@ -11,6 +13,25 @@ type Project = {
 };
 
 defineProps<{ projects: Project[] }>();
+
+const contactForm = useForm({ name: '', email: '', message: '' });
+const contactName = computed({ get: () => contactForm.name, set: (value: string) => { contactForm.name = value; } });
+const contactEmail = computed({ get: () => contactForm.email, set: (value: string) => { contactForm.email = value; } });
+const contactMessage = computed({ get: () => contactForm.message, set: (value: string) => { contactForm.message = value; } });
+const contactErrors = computed(() => Object.entries(contactForm.errors).map(([field, message]) => ({ field, message })));
+const contactProcessing = computed(() => contactForm.processing);
+const contactSuccess = ref('');
+
+function sendContactMessage(): void {
+    contactSuccess.value = '';
+    contactForm.post('/contact', {
+        preserveScroll: true,
+        onSuccess: () => {
+            contactForm.reset();
+            contactSuccess.value = 'Thanks for reaching out. Your message has been sent.';
+        },
+    });
+}
 
 function projectImageUrl(image: string | null): string | null {
     if (!image) return null;
@@ -58,7 +79,7 @@ function projectImageUrl(image: string | null): string | null {
                 <tr><td>2022–2026</td><td>BS in Information Systems</td><td>Caraga State University</td><td>Butuan City, PH</td><td><span class="type-badge">Education</span></td></tr><tr><td>2020–2022</td><td>Senior High School — STEM Strand</td><td>Butuan City Comprehensive National High School</td><td>Butuan City, PH</td><td><span class="type-badge">Education</span></td></tr><tr><td>2016–2020</td><td>Junior High School</td><td>Butuan City Comprehensive National High School</td><td>Butuan City, PH</td><td><span class="type-badge">Education</span></td></tr><tr><td>2010–2016</td><td>Elementary</td><td>Sta. Cruz Elementary School</td><td>Butuan City, PH</td><td><span class="type-badge">Education</span></td></tr><tr><td>2025</td><td>UI/UX Design — BCWD Online Portal</td><td>Academic Project · Caraga State University</td><td>Butuan City, PH</td><td><span class="type-badge">Experience</span></td></tr><tr><td>2025</td><td>Graphic Design Collection — Branding &amp; Posters</td><td>Freelance / Personal Portfolio</td><td>Remote</td><td><span class="type-badge">Experience</span></td></tr><tr><td>2024</td><td>Web Development Fundamentals</td><td>Online Certification · freeCodeCamp</td><td>Online</td><td><span class="type-badge">Certification</span></td></tr>
             </tbody></table></div></section>
 
-            <section id="contact" class="contact-section"><div class="section-header contact-header"><p class="contact-eyebrow">Contact</p><h2 class="section-title contact-title">Let's work together ✨</h2><p class="contact-intro">Have a project in mind, want to collaborate, or just want to say hi? I'd love to hear from you.</p></div><div class="contact-grid"><a class="contact-card" href="mailto:cyrilranoco@gmail.com"><div class="contact-icon">✉</div><div class="contact-card-body"><p class="contact-label">Email</p><p class="contact-value">cyrilranoco@gmail.com</p></div></a><div class="contact-card"><div class="contact-icon">⌖</div><div class="contact-card-body"><p class="contact-label">Location</p><p class="contact-value">Butuan City, PH</p></div><div class="contact-actions"><span class="status-dot"></span><span class="status-text">Available</span></div></div></div></section>
+            <section id="contact" class="contact-section"><div class="section-header contact-header"><p class="contact-eyebrow">Contact</p><h2 class="section-title contact-title">Let's work together ✨</h2><p class="contact-intro">Have a project in mind, want to collaborate, or just want to say hi? I'd love to hear from you.</p></div><div class="contact-grid"><a class="contact-card" href="mailto:cyrilranoco@gmail.com"><div class="contact-icon">✉</div><div class="contact-card-body"><p class="contact-label">Email</p><p class="contact-value">cyrilranoco@gmail.com</p></div></a><div class="contact-card"><div class="contact-icon">⌖</div><div class="contact-card-body"><p class="contact-label">Location</p><p class="contact-value">Butuan City, PH</p></div><div class="contact-actions"><span class="status-dot"></span><span class="status-text">Available</span></div></div></div><div class="contact-form-wrap"><h3 class="contact-form-title">Send me a message</h3><p class="contact-form-note">Your message will be sent privately to the portfolio owner.</p><p v-if="contactSuccess" class="contact-success" role="status">{{ contactSuccess }}</p><FormKit type="form" :actions="false" @submit="sendContactMessage"><div class="contact-form-grid"><FormKit v-model="contactName" name="name" label="Your name" placeholder="Name" validation="required|length:1,100"/><FormKit v-model="contactEmail" name="email" type="email" label="Your email" placeholder="you@example.com" validation="required|email|length:1,254"/><div class="contact-form-full"><FormKit v-model="contactMessage" name="message" type="textarea" label="Message" placeholder="Write your message here..." :rows="5" validation="required|length:10,3000"/></div></div><div v-if="contactErrors.length" class="contact-errors" role="alert"><p v-for="error in contactErrors" :key="error.field">{{ error.message }}</p></div><button type="submit" class="btn btn-primary contact-submit" :disabled="contactProcessing">{{ contactProcessing ? 'Sending…' : 'Send message' }}</button></FormKit></div></section>
         </main>
 
         <div id="bcwd-modal" class="modal"><a href="#projects" class="modal-backdrop" aria-label="Close project gallery"></a><div class="modal-content"><a href="#projects" class="modal-close" aria-label="Close">✕</a><div class="gallery-header"><p class="gallery-eyebrow">UI/UX Design Project</p><h2 class="gallery-title">BCWD Online Portal</h2><p class="gallery-subtitle">A redesign for the Butuan City Water District, from sign in through news, service information, and e-bill registration.</p></div><div class="gallery-grid"><div v-for="screen in [{ image: 'bcwd-login.webp', label: 'Login' }, { image: 'bcwd-homepage.webp', label: 'Homepage' }, { image: 'bcwd-news.webp', label: 'News & Updates' }, { image: 'bcwd-announcement.webp', label: 'Announcements' }, { image: 'bcwd-registration.webp', label: 'Registration' }, { image: 'bcwd-history.webp', label: 'History' }]" :key="screen.image" class="gallery-item"><img :src="`/images/${screen.image}`" :alt="`BCWD ${screen.label} screen`" loading="lazy"><p class="gallery-caption">{{ screen.label }}</p></div></div><div class="gallery-tags"><span>Figma</span><span>UI/UX</span><span>Prototyping</span><span>Wireframing</span><span>User Research</span></div></div></div>
