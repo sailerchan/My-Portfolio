@@ -1,6 +1,6 @@
 # Cyril A. Ranoco — Portfolio
 
-A responsive public portfolio and private project dashboard built from the original HTML/CSS portfolio. The application lives in [`laravel-app/`](laravel-app/) and uses Laravel 13, the official Vue starter kit, Inertia, FormKit, and SQLite.
+A responsive public portfolio and private management dashboard. The website pages are built with Vue and Inertia in [`laravel-app/`](laravel-app/), with Laravel 13, FormKit, and SQLite on the backend. The original static `index.html` and `style.css` files have been removed; the Vue app keeps the portfolio's design and images.
 
 ## Requirements
 
@@ -10,14 +10,16 @@ A responsive public portfolio and private project dashboard built from the origi
 
 ## Setup
 
-From this repository's root, open a terminal and run these commands for a fresh checkout. If `.env` already exists, keep it and skip the copy and key generation steps.
+From the repository root, open PowerShell and run these commands for a fresh checkout. If `.env` already exists, keep it and skip the copy and key generation block.
 
 ```powershell
-cd laravel-app
+cd .\laravel-app
 composer install
-Copy-Item .env.example .env
-php artisan key:generate
-if (-not (Test-Path database/database.sqlite)) { New-Item -ItemType File database/database.sqlite }
+if (-not (Test-Path .env)) {
+    Copy-Item .env.example .env
+    php artisan key:generate
+}
+if (-not (Test-Path database\database.sqlite)) { New-Item -ItemType File database\database.sqlite }
 npm install
 php artisan migrate --seed
 ```
@@ -40,13 +42,13 @@ The command asks for the owner name, email, and a password. Registration is disa
 composer run dev
 ```
 
-Open the local URL printed by the Laravel development server. The public portfolio is `/`. Sign in at `/login`; the owner can open **Manage Projects** in the dashboard sidebar or at `/manage/projects`.
+Keep the terminal open while using the app. Open <http://127.0.0.1:8000> for the public portfolio. Sign in at <http://127.0.0.1:8000/login>; the owner can open **Manage Projects** or **Contact Inbox** from the dashboard sidebar.
 
 ## Project management
 
 The public page reads the newest saved project records from SQLite. The database seeder adds the existing **BCWD Online Portal** and **Graphic Design Collection** projects, with the original portfolio images. The owner dashboard supports adding, editing, and deleting projects. When adding or editing a project, you can optionally upload a JPG, PNG, or WebP photo up to 5 MB. Uploaded photos are saved in `public/images/projects` and shown on both the dashboard and public portfolio. Laravel Form Requests validate submissions; the title, description, and category are required, and an optional project link must be a valid URL.
 
-The contact form saves visitor name, email, and message in SQLite. The portfolio owner can view submissions in **Contact Inbox** and mark messages as read.
+The public contact form saves visitor name, email, and message in SQLite. Only the portfolio owner can view submissions in **Contact Inbox** and mark messages as read.
 
 ## Browser check summary
 
@@ -58,11 +60,11 @@ Also submit a message through the public contact form, confirm it appears in the
 
 ## Screenshots
 
-Add screenshots of the public portfolio and owner dashboard here before submission.
+Add screenshots of the public portfolio and owner dashboard here before submission. Suggested paths: `docs/screenshots/public-portfolio.png` and `docs/screenshots/owner-dashboard.png`.
 
 ## Final submission items
 
-- Add the Git repository URL and grant instructor access if the repository is private.
+- GitHub repository: <https://github.com/sailerchan/My-Portfolio>. Commit and push the final project files before submitting. Grant instructor access if the repository is private.
 - Add the public portfolio and owner dashboard screenshots.
-- Record and link the required video: feature implementation (backend, Vue form, save, and refresh), then the public portfolio and owner dashboard walkthrough.
+- Record and link the required video: demonstrate one feature from backend to Vue form, save it and refresh, then walk through the public portfolio and owner dashboard. Add the shareable link here: **Video link:** [Add your video URL].
 - Optional hosted deployment URL is not included yet.
